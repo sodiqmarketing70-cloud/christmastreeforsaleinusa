@@ -95,22 +95,22 @@ const H2=({children,sub,light})=>(
   </div>);
 const Sec=({id,children,className=""})=><section id={id} className={`px-5 sm:px-8 py-20 sm:py-24 ${className}`}><div className="mx-auto max-w-6xl">{children}</div></section>;
 
-function Nav(){
+function Nav({r}){
   const [open,setOpen]=useState(false);
-  const links=[["About","about"],["Services","services"],["Gallery","gallery"],["Pricing","pricing"],["FAQ","faq"],["Contact","contact"]];
+  const links=[["Home","home"],["About","about"],["Services","services"],["Gallery","gallery"],["Pricing","pricing"],["FAQ","faq"],["Contact","contact"]];
   return(
   <header className="fixed top-0 inset-x-0 z-50 bg-fir/95 backdrop-blur text-white" style={{paddingTop:"env(safe-area-inset-top,0px)"}}>
     <nav className="mx-auto max-w-6xl flex items-center justify-between px-5 sm:px-8 h-16" aria-label="Main">
-      <a href="#top" className="display text-xl font-bold">{BIZ.name}</a>
-      <div className="hidden lg:flex items-center gap-7 text-sm">
-        {links.map(([l,id])=><a key={id} href={"#"+id} className="hover:text-gold transition-colors">{l}</a>)}
+      <a href="#home" className="display text-lg sm:text-xl font-bold">{BIZ.name}</a>
+      <div className="hidden xl:flex items-center gap-6 text-sm">
+        {links.map(([l,id])=><a key={id} href={"#"+id} aria-current={r===id?"page":undefined} className={"transition-colors hover:text-gold "+(r===id?"text-gold":"")}>{l}</a>)}
         <a href={BIZ.tel} className="font-semibold text-gold">{BIZ.phone}</a>
       </div>
-      <button className="lg:hidden p-2" aria-label="Toggle menu" aria-expanded={open} onClick={()=>setOpen(!open)}>
+      <button className="xl:hidden p-2" aria-label="Toggle menu" aria-expanded={open} onClick={()=>setOpen(!open)}>
         <svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none"><path d={open?"M6 6l12 12M18 6L6 18":"M4 7h16M4 12h16M4 17h16"}/></svg>
       </button>
     </nav>
-    {open&&<div className="lg:hidden px-5 pb-5 grid gap-3 border-t border-white/15 pt-4">
+    {open&&<div className="xl:hidden px-5 pb-5 grid gap-3 border-t border-white/15 pt-4">
       {links.map(([l,id])=><a key={id} href={"#"+id} onClick={()=>setOpen(false)} className="py-1">{l}</a>)}
       <a href={BIZ.tel} className="font-semibold text-gold">Call {BIZ.phone}</a></div>}
   </header>);
@@ -353,10 +353,37 @@ function Contact(){
   </Sec>);
 }
 
+const PageHead=({t,s})=>(
+  <header className="bg-fir text-white pt-16"><div className="mx-auto max-w-6xl px-5 sm:px-8 py-14">
+    <h1 className="display text-4xl sm:text-5xl font-bold">{t}</h1><p className="mt-3 text-lg text-white/80 max-w-xl">{s}</p></div></header>);
+const PAGES={
+  home:()=><><Hero/><Services/><Why/><Steps/><CTA/></>,
+  about:()=><><PageHead t="About us" s="Professional Christmas lighting for Florida homes."/><About/><Why/><CTA/></>,
+  services:()=><><PageHead t="Our services" s="Lighting and decoration for every part of your home."/><Services/><Steps/><CTA/></>,
+  gallery:()=><><PageHead t="Our gallery" s="Homes, trees and landscapes lit for the season."/><Gallery/><CTA/></>,
+  pricing:()=><><PageHead t="Pricing" s="Installations from $150 to $1,000, quoted to fit your home."/><Pricing/><Steps/><CTA/></>,
+  faq:()=><><PageHead t="FAQ" s="Answers to common questions about booking and cost."/><FAQ/><Testimonials/><CTA/></>,
+  contact:()=><><PageHead t="Contact us" s="Call, email or send the form for a free quote."/><Contact/></>,
+};
+const NAMES={home:"Home",about:"About",services:"Services",gallery:"Gallery",pricing:"Pricing",faq:"FAQ",contact:"Contact"};
 function App(){
+  const get=()=>{const h=location.hash.slice(1);return PAGES[h]?h:"home"};
+  const [r,setR]=useState(get);
+  React.useEffect(()=>{
+    const f=()=>{setR(get());window.scrollTo(0,0)};
+    window.addEventListener("hashchange",f);return()=>window.removeEventListener("hashchange",f);
+  },[]);
+  const Page=PAGES[r];
   return(<>
-    <Nav/><main><Hero/><About/><Services/><Why/><Gallery/><Pricing/><Steps/><Testimonials/><FAQ/><CTA/><Contact/></main>
-    <footer className="bg-fir text-white/75 text-sm px-5 sm:px-8 py-8 text-center">© 2026 {BIZ.name} · Christmas light installation in Florida · <a className="underline" href={BIZ.fb} target="_blank" rel="noopener noreferrer">Facebook</a></footer>
+    <Nav r={r}/><main><Page/></main>
+    <footer className="bg-fir text-white/75 text-sm px-5 sm:px-8 py-10">
+      <div className="mx-auto max-w-6xl flex flex-col md:flex-row md:justify-between gap-6">
+        <div><p className="display text-lg font-bold text-white">{BIZ.name}</p><p className="mt-1">Christmas light installation in Florida</p></div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">{Object.keys(NAMES).map(k=><a key={k} href={"#"+k} className="hover:text-gold">{NAMES[k]}</a>)}</nav>
+        <div><a href={BIZ.tel} className="hover:text-gold">{BIZ.phone}</a><br/><a href={BIZ.fb} target="_blank" rel="noopener noreferrer" className="hover:text-gold">Facebook</a></div>
+      </div>
+      <p className="mx-auto max-w-6xl mt-8 pt-6 border-t border-white/15">© 2026 {BIZ.name}</p>
+    </footer>
   </>);
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
