@@ -7,6 +7,7 @@
 <meta name="description" content="Professional Christmas light installation for Florida homes. Rooflines, trees, landscapes and full-home displays, from $150 to $1,000. Get a free quote today.">
 <meta property="og:title" content="Make Your Home Shine Bright This Christmas">
 <meta property="og:description" content="Professional Christmas light installation for Florida homeowners. Free quotes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52'%3E%3Crect width='48' height='52' rx='10' fill='%23123524'/%3E%3Cpolygon points='24,6 37,28 11,28' fill='white'/%3E%3Cpolygon points='24,18 41,42 7,42' fill='%23e4ece6'/%3E%3Ccircle cx='24' cy='4' r='3' fill='%23c9a24b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -95,13 +96,21 @@ const H2=({children,sub,light})=>(
   </div>);
 const Sec=({id,children,className=""})=><section id={id} className={`px-5 sm:px-8 py-20 sm:py-24 ${className}`}><div className="mx-auto max-w-6xl">{children}</div></section>;
 
+const Logo=({size=40})=>(
+  <svg viewBox="0 0 48 52" width={size} height={size*52/48} aria-hidden="true" className="shrink-0">
+    <polygon points="24,1 26.3,7.6 33.2,7.8 27.8,12 29.6,18.6 24,14.8 18.4,18.6 20.2,12 14.8,7.8 21.7,7.6" fill="#c9a24b"/>
+    <polygon points="24,15 37,32 11,32" fill="#ffffff"/>
+    <polygon points="24,25 41,43 7,43" fill="#e4ece6"/>
+    <rect x="21" y="43" width="6" height="7" rx="1" fill="#c9a24b"/>
+    <g fill="#c9a24b"><circle cx="22" cy="24" r="1.7"/><circle cx="28" cy="29" r="1.7"/><circle cx="18" cy="38" r="1.7"/><circle cx="30" cy="38" r="1.7"/><circle cx="24" cy="34" r="1.7"/></g>
+  </svg>);
 function Nav({r}){
   const [open,setOpen]=useState(false);
-  const links=[["Home","home"],["About","about"],["Services","services"],["Gallery","gallery"],["Pricing","pricing"],["FAQ","faq"],["Contact","contact"]];
+  const links=[["Home","home"],["About","about"],["Services","services"],["Our Work","work"],["Pricing","pricing"],["FAQ","faq"],["Contact","contact"]];
   return(
   <header className="fixed top-0 inset-x-0 z-50 bg-fir/95 backdrop-blur text-white" style={{paddingTop:"env(safe-area-inset-top,0px)"}}>
     <nav className="mx-auto max-w-6xl flex items-center justify-between px-5 sm:px-8 h-16" aria-label="Main">
-      <a href="#home" className="display text-lg sm:text-xl font-bold">{BIZ.name}</a>
+      <a href="#home" className="flex items-center gap-3 display text-base sm:text-lg font-bold leading-tight" aria-label={BIZ.name+" home"}><Logo size={36}/><span className="max-w-[9.5rem] sm:max-w-none">{BIZ.name}</span></a>
       <div className="hidden xl:flex items-center gap-6 text-sm">
         {links.map(([l,id])=><a key={id} href={"#"+id} aria-current={r===id?"page":undefined} className={"transition-colors hover:text-gold "+(r===id?"text-gold":"")}>{l}</a>)}
         <a href={BIZ.tel} className="font-semibold text-gold">{BIZ.phone}</a>
@@ -197,16 +206,26 @@ function Why(){
 }
 
 function Gallery(){
-  const k=["Full homes","Trees","Rooflines","Porches","Winter evenings","Landscape lighting"];
+  const w=[
+   ["Full homes","Residential Holiday Lighting","A complete, coordinated design covering the whole front of the home."],
+   ["Rooflines","Roofline Light Installation","Clean, even lines along the eaves and peaks, fitted to the shape of the house."],
+   ["Trees","Tree and Landscape Lighting","Trees wrapped from trunk to top so they glow as a focal point."],
+   ["Porches","Outdoor Christmas Lighting","Entrances and porches lit to welcome guests."],
+   ["Winter evenings","Christmas Decoration Installation","Wreaths, windows and decor placed to match the lighting."],
+   ["Landscape lighting","Landscape Lighting","Shrubs and garden beds lit to add depth along the front of the property."]];
   return(
-  <Sec id="gallery">
-    <H2 sub="Homes, trees and landscapes lit for the season.">Gallery</H2>
-    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-      {k.map(x=>(
-        <figure key={x} className="relative rounded-2xl overflow-hidden aspect-[4/3] group">
-          <div className="w-full h-full transition-transform duration-500 group-hover:scale-105"><img src={PH[x]} alt={x+": Christmas lighting installation"} loading="lazy" className="w-full h-full object-cover"/></div>
-          <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white font-medium">{x}</figcaption>
-        </figure>))}
+  <Sec id="work">
+    <H2 sub="Each service shown on a home. Tell us which look you like and we will plan it for yours.">What we install</H2>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {w.map(([k,t,d])=>(
+        <article key={k} className="group bg-white rounded-2xl overflow-hidden border border-fir/10 hover:border-gold transition-colors flex flex-col">
+          <div className="aspect-[4/3] overflow-hidden"><img src={PH[k]} alt={t+" example"} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"/></div>
+          <div className="p-6 flex flex-col flex-1">
+            <h3 className="display text-xl font-bold text-fir">{t}</h3>
+            <p className="mt-2 text-ink/75 leading-relaxed flex-1">{d}</p>
+            <a href="#contact" className="mt-4 font-semibold text-fir underline underline-offset-4 decoration-gold">Request this look</a>
+          </div>
+        </article>))}
     </div>
   </Sec>);
 }
@@ -360,12 +379,12 @@ const PAGES={
   home:()=><><Hero/><Services/><Why/><Steps/><CTA/></>,
   about:()=><><PageHead t="About us" s="Professional Christmas lighting for Florida homes."/><About/><Why/><CTA/></>,
   services:()=><><PageHead t="Our services" s="Lighting and decoration for every part of your home."/><Services/><Steps/><CTA/></>,
-  gallery:()=><><PageHead t="Our gallery" s="Homes, trees and landscapes lit for the season."/><Gallery/><CTA/></>,
+  work:()=><><PageHead t="Our work" s="See what each of our services looks like on a home."/><Gallery/><CTA/></>,
   pricing:()=><><PageHead t="Pricing" s="Installations from $150 to $1,000, quoted to fit your home."/><Pricing/><Steps/><CTA/></>,
   faq:()=><><PageHead t="FAQ" s="Answers to common questions about booking and cost."/><FAQ/><Testimonials/><CTA/></>,
   contact:()=><><PageHead t="Contact us" s="Call, email or send the form for a free quote."/><Contact/></>,
 };
-const NAMES={home:"Home",about:"About",services:"Services",gallery:"Gallery",pricing:"Pricing",faq:"FAQ",contact:"Contact"};
+const NAMES={home:"Home",about:"About",services:"Services",work:"Our Work",pricing:"Pricing",faq:"FAQ",contact:"Contact"};
 function App(){
   const get=()=>{const h=location.hash.slice(1);return PAGES[h]?h:"home"};
   const [r,setR]=useState(get);
@@ -378,7 +397,7 @@ function App(){
     <Nav r={r}/><main><Page/></main>
     <footer className="bg-fir text-white/75 text-sm px-5 sm:px-8 py-10">
       <div className="mx-auto max-w-6xl flex flex-col md:flex-row md:justify-between gap-6">
-        <div><p className="display text-lg font-bold text-white">{BIZ.name}</p><p className="mt-1">Christmas light installation in Florida</p></div>
+        <div className="flex items-start gap-3"><Logo size={44}/><div><p className="display text-lg font-bold text-white">{BIZ.name}</p><p className="mt-1">Christmas light installation in Florida</p></div></div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">{Object.keys(NAMES).map(k=><a key={k} href={"#"+k} className="hover:text-gold">{NAMES[k]}</a>)}</nav>
         <div><a href={BIZ.tel} className="hover:text-gold">{BIZ.phone}</a><br/><a href={BIZ.fb} target="_blank" rel="noopener noreferrer" className="hover:text-gold">Facebook</a></div>
       </div>
